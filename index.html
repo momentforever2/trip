@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>家族旅行</title>
-<meta name="theme-color" content="#EEF2EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11171C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F4FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1A2B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -16,29 +16,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 /* Layout: phone-first app shell — sticky header, one scrolling column (max 640px), fixed bottom tab bar. */
 :root{
-  --bg:#EEF2EF; --surface:#FFFFFF; --surface-2:#E3E9E5; --ink:#18242E; --muted:#56656F; --line:#CFD8D2;
-  --accent:#264A7A; --accent-ink:#FFFFFF; --accent-soft:#DAE3F0;
-  --pos:#24724A; --neg:#B0432B; --warn:#93650B;
-  --c1:#264A7A; --c2:#B0432B; --c3:#55702A; --c4:#86508A; --c5:#2F7A80; --c6:#A8780F; --c7:#6E7780;
-  --f-display:"Zen Maru Gothic","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --r:14px; --shadow:0 1px 2px rgba(20,40,60,.06),0 4px 14px rgba(20,40,60,.06);
+  --bg:#F6F4FF; --surface:#FFFFFF; --surface-2:#F1EEFC; --ink:#2D2A4A; --muted:#75719A; --line:#E7E3F6;
+  --accent:#E2416F; --accent-ink:#FFFFFF; --accent-soft:#FFE6EE;
+  --sky:#4C8DF6; --sky-soft:#E4EEFF; --sun:#FFC94A; --sun-soft:#FFF3D1;
+  --pos:#1E9B6A; --neg:#E0533D; --warn:#D98A00;
+  --c1:#4C8DF6; --c2:#E2416F; --c3:#17A398; --c4:#9566EA; --c5:#F08C1A; --c6:#E266B0; --c7:#8B88A8;
+  --f-display:"Huninn","Zen Maru Gothic","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-body:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --r:20px; --shadow:0 2px 4px rgba(90,70,170,.05),0 8px 24px rgba(90,70,170,.08);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11171C; --surface:#1A232B; --surface-2:#24303A; --ink:#E4EAEE; --muted:#97A5AF; --line:#2E3B46;
-  --accent:#8FB1E3; --accent-ink:#0E1A29; --accent-soft:#223449;
-  --pos:#6CC593; --neg:#EE8D74; --warn:#E3B457;
-  --c1:#8FB1E3; --c2:#EE8D74; --c3:#A6C871; --c4:#D19BD5; --c5:#6FC3C9; --c6:#E3B457; --c7:#A3ADB6;
-  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+  --bg:#1B1A2B; --surface:#26253B; --surface-2:#312F4B; --ink:#F2F0FF; --muted:#ABA7CC; --line:#3B3958;
+  --accent:#FF7DA4; --accent-ink:#2A0E1A; --accent-soft:#4A2539;
+  --sky:#86B2FF; --sky-soft:#25314F; --sun:#FFD36B; --sun-soft:#463B1F;
+  --pos:#5FD3A0; --neg:#FF8A73; --warn:#FFC24D;
+  --c1:#86B2FF; --c2:#FF7DA4; --c3:#4FD1C5; --c4:#B897FF; --c5:#FFB25C; --c6:#FF94D0; --c7:#ABA7CC;
+  --shadow:0 2px 10px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11171C; --surface:#1A232B; --surface-2:#24303A; --ink:#E4EAEE; --muted:#97A5AF; --line:#2E3B46;
-  --accent:#8FB1E3; --accent-ink:#0E1A29; --accent-soft:#223449;
-  --pos:#6CC593; --neg:#EE8D74; --warn:#E3B457;
-  --c1:#8FB1E3; --c2:#EE8D74; --c3:#A6C871; --c4:#D19BD5; --c5:#6FC3C9; --c6:#E3B457; --c7:#A3ADB6;
-  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+  --bg:#1B1A2B; --surface:#26253B; --surface-2:#312F4B; --ink:#F2F0FF; --muted:#ABA7CC; --line:#3B3958;
+  --accent:#FF7DA4; --accent-ink:#2A0E1A; --accent-soft:#4A2539;
+  --sky:#86B2FF; --sky-soft:#25314F; --sun:#FFD36B; --sun-soft:#463B1F;
+  --pos:#5FD3A0; --neg:#FF8A73; --warn:#FFC24D;
+  --c1:#86B2FF; --c2:#FF7DA4; --c3:#4FD1C5; --c4:#B897FF; --c5:#FFB25C; --c6:#FF94D0; --c7:#ABA7CC;
+  --shadow:0 2px 10px rgba(0,0,0,.35); color-scheme:dark}
 
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-tap-highlight-color:transparent}
 body.lock{overflow:hidden}
@@ -51,10 +55,11 @@ a{color:var(--accent)}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(180deg,var(--bg) 70%,color-mix(in srgb,var(--bg) 0%,transparent));}
 header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
 .brand{flex:1;min-width:0}
-.brand h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);letter-spacing:.02em}
+.brand h1::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:14px 0 0 var(--sun),28px 0 0 var(--sky);margin-right:40px;vertical-align:3px}
 .brand small{color:var(--muted);font-size:12px}
 .pill{text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;white-space:nowrap;border:0;cursor:pointer}
 .pill.neg{background:color-mix(in srgb,var(--neg) 16%,transparent);color:var(--neg)}
@@ -63,11 +68,13 @@ main{padding-block:14px 110px}
 main .wrap{display:flex;flex-direction:column;gap:14px}
 
 /* bottom nav */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:0;box-shadow:0 -4px 20px rgba(90,70,170,.10);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:500;white-space:nowrap}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:500;white-space:nowrap;font-family:var(--f-display)}
+nav.tabs a .ic{border-radius:12px;padding:3px 10px;box-sizing:content-box;transition:background .15s}
 nav.tabs a .ic{width:22px;height:22px}
 nav.tabs a[aria-current="page"]{color:var(--accent)}
+nav.tabs a[aria-current="page"] .ic{background:var(--accent-soft)}
 nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:8px}
 
 /* generic */
@@ -77,10 +84,11 @@ nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;bor
 .sec-h h3{font-size:15px}
 .muted{color:var(--muted)}
 .small{font-size:12.5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:500;cursor:pointer;min-height:38px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;min-height:40px;font-family:var(--f-display)}
 .btn:hover{border-color:var(--accent)}
 .btn:focus-visible,.chip:focus-visible,.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--accent);padding-inline:6px}
 .btn.danger{color:var(--neg);border-color:color-mix(in srgb,var(--neg) 40%,transparent);background:transparent}
 .btn.danger.armed{background:var(--neg);color:#fff}
@@ -91,12 +99,13 @@ nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;bor
 .icon-btn:hover{color:var(--accent);background:var(--surface-2)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.day{display:flex;flex-direction:column;align-items:center;line-height:1.2;padding:7px 12px;border-radius:12px}
+.chips{scroll-padding-left:2px;position:relative}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;white-space:nowrap;font-family:var(--f-display);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 4px 10px color-mix(in srgb,var(--accent) 28%,transparent)}
+.chip.day{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:8px 14px;border-radius:16px;border:0;box-shadow:var(--shadow)}
 .chip.day b{font-family:var(--f-display);font-size:14px}
 .chip.day span{font-size:11.5px;opacity:.8}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;color:var(--tc,var(--c7));background:color-mix(in srgb,var(--tc,var(--c7)) 14%,transparent);white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:var(--tc,var(--c7));background:color-mix(in srgb,var(--tc,var(--c7)) 14%,transparent);white-space:nowrap}
 .empty{text-align:center;padding:28px 16px;color:var(--muted)}
 .empty h3{color:var(--ink);margin-bottom:6px}
 .banner{border-radius:12px;padding:10px 12px;font-size:13.5px;background:color-mix(in srgb,var(--warn) 14%,var(--surface));color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
@@ -109,20 +118,39 @@ nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;bor
 .meta-line{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:4px}
 .plan-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .plan-tab{flex:none;border:0;background:transparent;padding:9px 12px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;display:inline-flex;gap:4px;align-items:center}
-.plan-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
-.plan-tab .star{color:var(--warn)}
+.plan-tab{font-family:var(--f-display)}
+.plan-tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.plan-tab .star{color:var(--sun)}
 .plan-bar{display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:8px}
-.chosen-note{font-size:12.5px;color:var(--warn);font-weight:700;display:inline-flex;gap:4px;align-items:center}
+.chosen-note{font-size:13px;color:#8A5A00;background:var(--sun-soft);border:0;border-radius:999px;padding:5px 12px;font-weight:700;display:inline-flex;gap:4px;align-items:center;cursor:pointer;font-family:var(--f-display)}
+.chosen-note .star{color:var(--sun)}
+.chosen-note small{font-weight:400;opacity:.75}
+:root[data-theme="dark"] .chosen-note{color:var(--sun)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chosen-note{color:var(--sun)}}
 .tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;padding:12px 0;border-top:1px dashed var(--line);position:relative}
 .tl li:first-child{border-top:0}
-.tl.notime li{grid-template-columns:0 1fr auto;column-gap:0}.tl.notime .body{padding-right:10px}
-.tl .t{font-weight:700;font-size:14px;color:var(--accent);padding-top:1px}
+.tl .n{width:26px;height:26px;border-radius:50%;background:var(--tc,var(--c7));color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);box-shadow:0 2px 6px color-mix(in srgb,var(--tc,var(--c7)) 40%,transparent)}
+.tl li:not(:last-child) .n::after{content:"";position:absolute;left:13px;top:42px;bottom:-12px;border-left:2px dotted color-mix(in srgb,var(--tc,var(--c7)) 45%,transparent)}
+.tl .t{font-weight:700;font-size:13px;color:var(--accent);margin-right:2px}
 .tl .body{min-width:0}
-.tl .title{font-weight:700;font-size:15.5px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.tl .title{font-weight:700;font-size:15.5px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-family:var(--f-display)}
 .tl .note{font-size:13.5px;color:var(--muted);margin-top:2px}
 .tl .links{display:flex;gap:12px;margin-top:4px;font-size:13px}
 .tl .links a{display:inline-flex;gap:3px;align-items:center;text-decoration:none;font-weight:500}
+
+/* day map */
+.mapbox{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.mapbox .sec-h h3{display:flex;gap:6px;align-items:center}
+.map{height:280px;border-radius:18px;overflow:hidden;background:var(--surface-2);position:relative;z-index:0}
+#mapSlot{height:280px;border-radius:18px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.mk{width:26px;height:26px;border-radius:50%;background:var(--mc);color:#fff;font:700 13px/26px "Huninn","Noto Sans TC",sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.mk.dim{opacity:.55;transform:scale(.85)}
+.leaflet-popup-content{font-family:var(--f-body);font-size:13px;margin:10px 12px}
+.leaflet-popup-content b{font-size:14px}
+.map-legend{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.map-legend span{display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border-radius:999px;padding:3px 10px}
+.map-legend i{width:10px;height:10px;border-radius:50%;background:var(--mc)}
 
 /* money */
 .sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -485,7 +513,17 @@ function render(){
     if (S.tab === 'trip') h += installCard();
     h += ({trip:renderTrip,pool:renderPool,split:renderSplit,wish:renderWish,spots:renderSpots,setup:renderSetup}[S.tab])();
   }
+  const oldChips = $('#dayChips'), oldLeft = oldChips ? oldChips.scrollLeft : 0;
   v.innerHTML = h;
+  if (S.tab === 'trip'){
+    const chips = $('#dayChips'), sel = chips && $('[aria-pressed="true"]', chips);
+    if (sel){
+      chips.scrollLeft = oldLeft;
+      const target = Math.max(0, sel.offsetLeft - 2); // chips is position:relative, so offsetLeft is measured from its start
+      if (Math.abs(chips.scrollLeft - target) > 2) chips.scrollTo({left:target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
+    mountMap();
+  }
 }
 function renderCreate(){
   return `<div class="card empty"><h3>開始規劃這趟旅程</h3><p>建立後，預設成員是：我、老公、小姑、婆婆、女兒（小孩預設不分攤），之後都可以在「設定」修改。</p>
@@ -504,13 +542,14 @@ function renderTrip(){
   if (!days.find(d => d.id === S.dayId)){ const t = days.find(d => d.date === today()); S.dayId = (t || days[0]).id; }
   const day = days.find(d => d.id === S.dayId), idx = days.indexOf(day);
   const plans = day.plans || [];
+  const chosen = chosenOf(day);
   let pid = S.planSel[day.id];
-  if (!plans.find(p => p.id === pid)) pid = (plans.find(p => p.id === day.chosen) || plans[0])?.id;
+  if (!plans.find(p => p.id === pid)) pid = (plans.find(p => p.id === chosen) || plans[0])?.id;
   const plan = plans.find(p => p.id === pid);
-  const items = plan ? [...(plan.items||[])].map((it,i)=>({...it,_i:i})).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99')) : [];
+  const items = plan ? sortedItems(plan) : [];
   const daySpent = S.pool.filter(p => p.date === day.date).reduce((s,p)=>s+toJPY(Number(p.amount)||0,p.currency),0);
   return `
-  <div class="chips" role="tablist" aria-label="選擇日期">
+  <div class="chips" id="dayChips" role="tablist" aria-label="選擇日期">
     ${days.map((d,i) => `<button class="chip day" data-act="day-sel" data-id="${d.id}" aria-pressed="${d.id===day.id}"><b>Day ${i+1}</b><span class="num">${esc(d.date ? dLabel(d.date) : '未定')}</span></button>`).join('')}
     ${S.canWrite ? `<button class="chip" data-act="day-add" aria-label="新增一天">${I.plus}</button>` : ''}
   </div>
@@ -524,26 +563,121 @@ function renderTrip(){
   </section>
   <section class="card">
     <div class="plan-tabs" role="tablist">
-      ${plans.map(p => `<button class="plan-tab" role="tab" data-act="plan-sel" data-id="${p.id}" aria-selected="${p.id===pid}">${p.id===day.chosen && plans.length>1 ? `<span class="star">${I.star}</span>` : ''}${esc(p.name)}</button>`).join('')}
+      ${plans.map(p => `<button class="plan-tab" role="tab" data-act="plan-sel" data-id="${p.id}" aria-selected="${p.id===pid}">${p.id===chosen && plans.length>1 ? `<span class="star">${I.star}</span>` : ''}${esc(p.name)}</button>`).join('')}
       ${S.canWrite ? `<button class="plan-tab" data-act="plan-add">${I.plus}方案</button>` : ''}
     </div>
     ${plan ? `
     <div class="plan-bar">
-      ${plans.length > 1 ? (plan.id === day.chosen ? `<span class="chosen-note">${I.star}已決定採用這個方案</span>` : (S.canWrite ? `<button class="btn ghost" data-act="plan-choose">${I.star}採用這個方案</button>` : '<span></span>')) : `<span class="small muted">想比較別的走法？按「＋方案」新增方案二</span>`}
+      ${plans.length > 1 ? (plan.id === chosen ? `<button class="chosen-note" data-act="plan-unchoose" title="點一下取消">${I.star}已決定採用 <small>· 點我取消</small></button>` : `<button class="btn ghost" data-act="plan-choose">${I.star}決定採用這個方案</button>`) : `<span class="small muted">想比較別的走法？按「＋方案」新增方案二</span>`}
       ${S.canWrite ? `<span><button class="btn ghost" data-act="plan-edit">${I.edit}方案</button></span>` : ''}
     </div>
-    ${items.length ? `<ul class="tl${items.some(x => x.time) ? '' : ' notime'}">${items.map(it => {
+    ${items.length ? `<ul class="tl">${items.map((it, n) => {
       const [tl, tc] = TYPES[it.type] || TYPES.other;
       const map = it.link || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.title + (it.area ? ' ' + it.area : ''))}`;
-      return `<li><div class="t num">${esc(it.time || '')}</div><div class="body">
-        <div class="title"><span class="tag" style="--tc:var(${tc})">${tl}</span>${esc(it.title)}</div>
+      return `<li style="--tc:var(${tc})"><div class="n">${n+1}</div><div class="body">
+        <div class="title">${it.time ? `<span class="t num">${esc(it.time)}</span>` : ''}<span class="tag" style="--tc:var(${tc})">${tl}</span>${esc(it.title)}</div>
         ${it.note ? `<div class="note pre">${esc(it.note)}</div>` : ''}
         <div class="links"><a href="${esc(map)}" target="_blank" rel="noopener">${I.pin}地圖</a>${it.link2 ? `<a href="${esc(it.link2)}" target="_blank" rel="noopener">${I.link}連結</a>` : ''}</div>
       </div>${S.canWrite ? `<button class="icon-btn" data-act="item-edit" data-i="${it._i}" aria-label="編輯">${I.edit}</button>` : '<span></span>'}</li>`; }).join('')}</ul>`
     : `<div class="empty small">這個方案還沒有安排。可以手動新增，或把筆記貼上讓 Claude 整理成時間表。</div>`}
     ${S.canWrite ? `<div class="btn-row" style="margin-top:10px"><button class="btn primary" data-act="item-add">${I.plus}新增行程</button><button class="btn" data-act="import-plan" ${S.ai ? '' : 'hidden'}>${I.ai}貼文字整理</button></div>` : ''}
+    ${items.length ? mapSection(day, plans, plan) : ''}
     ` : `<div class="empty small">尚無方案</div>`}
   </section>`;
+}
+
+function chosenOf(day){ return day.chosenAt ? day.chosen : null; }
+function sortedItems(plan){ return [...(plan.items||[])].map((it,i)=>({...it,_i:i})).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99')); }
+function coordOf(it){
+  if (Number.isFinite(it.lat) && Number.isFinite(it.lng)) return [it.lat, it.lng];
+  const m = String(it.link||'').match(/(?:query=|q=|@|ll=)(-?\d{1,3}\.\d+),\s*(-?\d{1,3}\.\d+)/);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+const PLAN_COLORS = ['#E2416F','#4C8DF6','#17A398','#F08C1A','#9566EA'];
+function mapSection(day, plans, plan){
+  const multi = plans.length > 1;
+  const legend = (S.mapAll && multi ? plans : [plan]).map(p => `<span style="--mc:${PLAN_COLORS[plans.indexOf(p) % PLAN_COLORS.length]}"><i></i>${esc(p.name)}</span>`).join('');
+  const pts = sortedItems(plan).map(coordOf).filter(Boolean);
+  const route = pts.length >= 2 ? `https://www.google.com/maps/dir/?api=1&origin=${pts[0].join(',')}&destination=${pts[pts.length-1].join(',')}${pts.length > 2 ? '&waypoints=' + pts.slice(1,-1).slice(0,8).map(x => x.join(',')).join('%7C') : ''}` : '';
+  return `<div class="mapbox">
+    <div class="sec-h"><h3>${I.pin}行程地圖</h3>${multi ? `<button class="btn ghost" data-act="map-all">${S.mapAll ? '只看這個方案' : '比較所有方案'}</button>` : ''}</div>
+    <div id="mapSlot">地圖載入中…</div>
+    <div class="map-legend">${legend}${route ? `<a class="small" href="${route}" target="_blank" rel="noopener" style="margin-left:auto">用 Google 地圖看路線</a>` : ''}</div>
+    <p class="hint" id="mapNote" hidden></p>
+  </div>`;
+}
+let LF = null, map = null, mapLayer = null, mapSig = '';
+const mapEl = document.createElement('div'); mapEl.className = 'map';
+function loadLeaflet(){
+  return LF ||= new Promise((ok, bad) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.append(css);
+    const js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    js.onload = () => ok(window.L); js.onerror = () => { LF = null; bad(); }; document.head.append(js);
+  });
+}
+async function mountMap(){
+  const slot = $('#mapSlot'); if (!slot) return;
+  const day = S.days.find(d => d.id === S.dayId); if (!day) return;
+  const plans = day.plans || [], pid = currentPlanId(day), plan = plans.find(p => p.id === pid); if (!plan) return;
+  slot.replaceWith(mapEl);
+  let L; try { L = await loadLeaflet(); } catch(e){ mapEl.innerHTML = '<div style="padding:20px;text-align:center" class="muted">地圖需要網路才能顯示</div>'; return; }
+  if (!mapEl.isConnected) return;
+  if (!map){
+    map = L.map(mapEl, {scrollWheelZoom:false, tap:true});
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+    mapLayer = L.layerGroup().addTo(map);
+  }
+  map.invalidateSize();
+  const show = (S.mapAll && plans.length > 1) ? plans : [plan];
+  const layers = show.map(p => ({p, color:PLAN_COLORS[plans.indexOf(p) % PLAN_COLORS.length], dim:p.id !== plan.id,
+    pts: sortedItems(p).map((it, n) => ({it, n:n+1, c:coordOf(it)})).filter(x => x.c)}));
+  const sig = JSON.stringify([day.id, layers.map(l => [l.p.id, l.dim, l.pts.map(x => [x.c, x.it.title, x.n])])]);
+  const missing = sortedItems(plan).filter(it => !coordOf(it)).length;
+  const note = $('#mapNote');
+  if (sig === mapSig){ if (note) applyNote(note, missing, null); return; }
+  mapSig = sig; mapLayer.clearLayers();
+  const all = [];
+  layers.slice().sort((a,b) => (b.dim?1:0) - (a.dim?1:0)).forEach(l => {
+    if (l.pts.length > 1) L.polyline(l.pts.map(x => x.c), {color:l.color, weight:l.dim ? 2 : 3.5, opacity:l.dim ? .5 : .85, dashArray:'2 8', lineCap:'round'}).addTo(mapLayer);
+    l.pts.forEach(x => {
+      all.push(x.c);
+      const nav = `https://www.google.com/maps/dir/?api=1&destination=${x.c.join(',')}`;
+      L.marker(x.c, {icon:L.divIcon({className:'', html:`<div class="mk${l.dim?' dim':''}" style="--mc:${l.color}">${x.n}</div>`, iconSize:[26,26], iconAnchor:[13,13]}), zIndexOffset:l.dim ? 0 : 1000})
+        .bindPopup(`<b>${x.n}. ${esc(x.it.title)}</b><br><span style="opacity:.7">${esc(l.p.name)}${x.it.time ? ' · ' + esc(x.it.time) : ''}</span><br><a href="${nav}" target="_blank" rel="noopener">導航過去</a>`)
+        .addTo(mapLayer);
+    });
+  });
+  // keep far-away points (e.g. the airport in Taiwan) from zooming the map out too much
+  let fit = all, far = 0;
+  if (all.length > 2){
+    const med = i => all.map(c => c[i]).sort((a,b) => a-b)[Math.floor(all.length/2)];
+    const c0 = [med(0), med(1)], km = c => Math.hypot((c[0]-c0[0])*111, (c[1]-c0[1])*91);
+    fit = all.filter(c => km(c) < 200); far = all.length - fit.length; if (!fit.length) fit = all;
+  }
+  if (fit.length === 1) map.setView(fit[0], 14); else if (fit.length) map.fitBounds(fit, {padding:[28,28], maxZoom:15}); else map.setView([35.0, 135.76], 11);
+  if (note) applyNote(note, missing, far);
+  geocodeMissing(day, plan);
+}
+function applyNote(note, missing, far){
+  const t = [];
+  if (far) t.push(`有 ${far} 個地點離其他地點很遠（例如機場），縮小地圖就看得到。`);
+  if (missing) t.push(S.geoBusy ? `正在找 ${missing} 個地點的位置…` : `有 ${missing} 個地點還沒有位置，編輯時貼上 Google 地圖連結就會出現。`);
+  if (far != null) note.dataset.far = far; else far = Number(note.dataset.far||0);
+  note.textContent = t.join(''); note.hidden = !t.length;
+}
+async function geocodeMissing(day, plan){
+  S.geoTried ||= new Set();
+  const need = sortedItems(plan).filter(it => !coordOf(it) && it.id && !S.geoTried.has(it.id)).slice(0, 15);
+  if (!need.length || !S.api) return;
+  need.forEach(it => S.geoTried.add(it.id)); S.geoBusy = true;
+  try {
+    const j = await api({action:'geocode', queries: need.map(it => ({id:it.id, q:[it.title, it.area, '日本'].filter(Boolean).join(' ')}))});
+    const res = j.results || {}; if (!Object.keys(res).length) return;
+    const nd = clone(cur(day));
+    nd.plans.forEach(p => (p.items||[]).forEach(it => { const r = res[it.id]; if (r && !coordOf(it)){ it.lat = r.lat; it.lng = r.lng; } }));
+    const {id, ...rest} = nd; await put('days', day.id, rest);
+  } catch(e){ /* older backend or offline: just skip */ }
+  finally { S.geoBusy = false; }
 }
 
 /* pool */
@@ -1127,7 +1261,7 @@ function openImport(kind){
 /* day / plan / item */
 function currentPlanId(day){
   let pid = S.planSel[day.id];
-  if (!(day.plans||[]).find(p => p.id === pid)) pid = ((day.plans||[]).find(p => p.id === day.chosen) || day.plans?.[0])?.id;
+  if (!(day.plans||[]).find(p => p.id === pid)) pid = ((day.plans||[]).find(p => p.id === chosenOf(day)) || day.plans?.[0])?.id;
   return pid;
 }
 function openDay(day){
@@ -1156,7 +1290,7 @@ function openPlanEdit(){
     $('#pf', b).onsubmit = async ev => { ev.preventDefault(); const nd = clone(cur(day)); nd.plans.find(p => p.id === pid).name = $('#pf-name', b).value.trim() || plan.name; if (await saveDay(nd)) closeModal(); };
     $('#pf-copy', b).onclick = async () => { const nd = clone(cur(day)); const np = clone(plan); np.id = rid(); np.name = plan.name + '（副本）'; np.items.forEach(i => i.id = rid()); nd.plans.push(np);
       if (await saveDay(nd)){ S.planSel[day.id] = np.id; closeModal(); toast('已複製方案'); } };
-    if (day.plans.length > 1) armDelete($('#pf-del', b), async () => { const nd = clone(cur(day)); nd.plans = nd.plans.filter(p => p.id !== pid); if (nd.chosen === pid) nd.chosen = nd.plans[0].id; return saveDay(nd); });
+    if (day.plans.length > 1) armDelete($('#pf-del', b), async () => { const nd = clone(cur(day)); nd.plans = nd.plans.filter(p => p.id !== pid); if (nd.chosen === pid){ nd.chosen = ''; nd.chosenAt = null; } return saveDay(nd); });
   });
 }
 function openItem(idx, preset){
@@ -1180,6 +1314,8 @@ function openItem(idx, preset){
       const title = $('#it-title', b).value.trim(); if (!title){ const e = $('#it-err', b); e.textContent = '請填寫名稱'; e.hidden = false; return; }
       const link = $('#it-link', b).value.trim();
       const ni = {id:it.id || rid(), time:$('#it-time', b).value, type:$('#it-type', b).value, title, area:$('#it-area', b).value.trim(), note:$('#it-note', b).value.trim(), link:/^https?:\/\//.test(link) ? link : ''};
+      if (editing && Number.isFinite(it.lat) && it.title === ni.title && (it.area||'') === ni.area && (it.link||'') === ni.link){ ni.lat = it.lat; ni.lng = it.lng; }
+      if (editing) S.geoTried?.delete(ni.id);
       const nd = clone(cur(day)); const p = nd.plans.find(x => x.id === pid);
       if (editing) p.items[idx] = ni; else p.items.push(ni);
       if (await saveDay(nd)){ closeModal(); toast('已儲存'); } };
@@ -1282,7 +1418,9 @@ const A = {
   'plan-sel': d => { S.planSel[S.dayId] = d.id; render(); },
   'plan-add': async () => { const day = S.days.find(d => d.id === S.dayId); const nd = clone(cur(day)); const np = {id:rid(), name:'方案' + '一二三四五六七八九十'[Math.min(nd.plans.length,9)], items:[]}; nd.plans.push(np);
     if (await saveDay(nd)){ S.planSel[day.id] = np.id; render(); } },
-  'plan-choose': async () => { const day = S.days.find(d => d.id === S.dayId); const nd = clone(cur(day)); nd.chosen = currentPlanId(day); if (await saveDay(nd)) toast('已設為採用方案'); },
+  'plan-choose': async () => { const day = S.days.find(d => d.id === S.dayId); const nd = clone(cur(day)); nd.chosen = currentPlanId(day); nd.chosenAt = Date.now(); if (await saveDay(nd)) toast('已決定採用這個方案'); },
+  'plan-unchoose': async () => { const day = S.days.find(d => d.id === S.dayId); const nd = clone(cur(day)); nd.chosen = ''; nd.chosenAt = null; if (await saveDay(nd)) toast('已取消，還沒決定'); },
+  'map-all': () => { S.mapAll = !S.mapAll; render(); },
   'plan-edit': () => openPlanEdit(),
   'item-add': () => openItem(null),
   'item-edit': d => openItem(+d.i),
