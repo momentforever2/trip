@@ -142,8 +142,9 @@ nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;bor
 /* day map */
 .mapbox{margin-top:14px;display:flex;flex-direction:column;gap:8px}
 .mapbox .sec-h h3{display:flex;gap:6px;align-items:center}
-.map{height:280px;border-radius:18px;overflow:hidden;background:var(--surface-2);position:relative;z-index:0}
-#mapSlot{height:280px;border-radius:18px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.map.big{height:68vh}
+.map{height:300px;border-radius:18px;transition:height .2s;overflow:hidden;background:var(--surface-2);position:relative;z-index:0}
+#mapSlot{height:300px;border-radius:18px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
 .mk{width:26px;height:26px;border-radius:50%;background:var(--mc);color:#fff;font:700 13px/26px "Huninn","Noto Sans TC",sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .mk.dim{opacity:.55;transform:scale(.85)}
 .leaflet-popup-content{font-family:var(--f-body);font-size:13px;margin:10px 12px}
@@ -594,15 +595,16 @@ function coordOf(it){
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
 const PLAN_COLORS = ['#E2416F','#4C8DF6','#17A398','#F08C1A','#9566EA'];
+const MYMAPS_DEFAULT = 'https://www.google.com/maps/d/viewer?mid=14Q_YMfbVzsQut-IHmVF3aujyYUdjeA4';
 function mapSection(day, plans, plan){
   const multi = plans.length > 1;
   const legend = (S.mapAll && multi ? plans : [plan]).map(p => `<span style="--mc:${PLAN_COLORS[plans.indexOf(p) % PLAN_COLORS.length]}"><i></i>${esc(p.name)}</span>`).join('');
   const pts = sortedItems(plan).map(coordOf).filter(Boolean);
-  const route = pts.length >= 2 ? `https://www.google.com/maps/dir/?api=1&origin=${pts[0].join(',')}&destination=${pts[pts.length-1].join(',')}${pts.length > 2 ? '&waypoints=' + pts.slice(1,-1).slice(0,8).map(x => x.join(',')).join('%7C') : ''}` : '';
+  const myMaps = (S.meta && S.meta.myMapsUrl) || MYMAPS_DEFAULT;
   return `<div class="mapbox">
-    <div class="sec-h"><h3>${I.pin}行程地圖</h3>${multi ? `<button class="btn ghost" data-act="map-all">${S.mapAll ? '只看這個方案' : '比較所有方案'}</button>` : ''}</div>
+    <div class="sec-h"><h3>${I.pin}行程地圖</h3><span>${multi ? `<button class="btn ghost" data-act="map-all">${S.mapAll ? '只看這個方案' : '比較方案'}</button>` : ''}<button class="btn ghost" data-act="map-big">${S.mapBig ? '縮小' : '放大'}</button></span></div>
     <div id="mapSlot">地圖載入中…</div>
-    <div class="map-legend">${legend}${route ? `<a class="small" href="${route}" target="_blank" rel="noopener" style="margin-left:auto">用 Google 地圖看路線</a>` : ''}</div>
+    <div class="map-legend">${legend}${myMaps ? `<a class="small" href="${esc(myMaps)}" target="_blank" rel="noopener" style="margin-left:auto">開啟 Google 我的地圖</a>` : ''}</div>
     <p class="hint" id="mapNote" hidden></p>
   </div>`;
 }
@@ -624,9 +626,10 @@ async function mountMap(){
   if (!mapEl.isConnected) return;
   if (!map){
     map = L.map(mapEl, {scrollWheelZoom:false, tap:true});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
     mapLayer = L.layerGroup().addTo(map);
   }
+  mapEl.classList.toggle('big', !!S.mapBig);
   map.invalidateSize();
   const show = (S.mapAll && plans.length > 1) ? plans : [plan];
   const layers = show.map(p => ({p, color:PLAN_COLORS[plans.indexOf(p) % PLAN_COLORS.length], dim:p.id !== plan.id,
@@ -642,7 +645,7 @@ async function mountMap(){
       all.push(x.c);
       const nav = `https://www.google.com/maps/dir/?api=1&destination=${x.c.join(',')}`;
       L.marker(x.c, {icon:L.divIcon({className:'', html:`<div class="mk${l.dim?' dim':''}" style="--mc:${l.color}">${x.n}</div>`, iconSize:[26,26], iconAnchor:[13,13]}), zIndexOffset:l.dim ? 0 : 1000})
-        .bindPopup(`<b>${x.n}. ${esc(x.it.title)}</b><br><span style="opacity:.7">${esc(l.p.name)}${x.it.time ? ' · ' + esc(x.it.time) : ''}</span><br><a href="${nav}" target="_blank" rel="noopener">導航過去</a>`)
+        .bindPopup(`<b>${x.n}. ${esc(x.it.title)}</b><br><span style="opacity:.7">${esc(l.p.name)}${x.it.time ? ' · ' + esc(x.it.time) : ''}</span><br><a href="https://www.google.com/maps/search/?api=1&query=${x.c.join(',')}" target="_blank" rel="noopener">在 Google 地圖看</a> · <a href="${nav}" target="_blank" rel="noopener">導航</a>`)
         .addTo(mapLayer);
     });
   });
@@ -657,6 +660,7 @@ async function mountMap(){
   if (note) applyNote(note, missing, far);
   geocodeMissing(day, plan);
 }
+function mountMapRefit(){ mapSig = ''; const slot = $('#mapSlot'); if (slot) mountMap(); else if (mapEl.isConnected){ const day = S.days.find(d => d.id === S.dayId); if (day){ const tmp = document.createElement('div'); tmp.id = 'mapSlot'; mapEl.replaceWith(tmp); mountMap(); } } }
 function applyNote(note, missing, far){
   const t = [];
   if (far) t.push(`有 ${far} 個地點離其他地點很遠（例如機場），縮小地圖就看得到。`);
@@ -1379,6 +1383,7 @@ function openSetup(){
     ${fld('旅程名稱', `<input id="st-name" type="text" value="${esc(m.name)}">`)}
     <div class="row2">${fld('出發日', `<input id="st-start" type="date" value="${esc(m.startDate)}">`)}${fld('回程日', `<input id="st-end" type="date" value="${esc(m.endDate)}">`)}</div>
     ${fld('匯率：1 日圓 = ? 台幣', `<input id="st-rate" type="number" step="0.0001" min="0" inputmode="decimal" value="${esc(m.rate)}">`)}
+    ${fld('Google 我的地圖連結（行程地圖下方會出現按鈕）', `<input id="st-mymaps" type="url" value="${esc(m.myMapsUrl || MYMAPS_DEFAULT)}">`)}
     <div class="f"><span>成員（勾選「小孩」的人不收公費，分帳時預設不分攤）</span><div id="st-mem" class="form" style="gap:8px"></div>
       <button type="button" class="btn ghost" id="st-add" style="align-self:flex-start">${I.plus}新增成員</button></div>
     <p class="hint err" id="st-err" hidden></p>
@@ -1393,7 +1398,7 @@ function openSetup(){
       const ms = $$('.mrow', box).map(r => ({id:r.dataset.id, name:$('input[type=text]', r).value.trim(), child:$('input[type=checkbox]', r).checked})).filter(x => x.name);
       const e = $('#st-err', b);
       if (!ms.length){ e.textContent = '至少要有一位成員'; e.hidden = false; return; }
-      const nm = {name:$('#st-name', b).value.trim() || '家族日本行', startDate:$('#st-start', b).value, endDate:$('#st-end', b).value, rate:Number($('#st-rate', b).value) || 0.21, members:ms};
+      const nm = {name:$('#st-name', b).value.trim() || '家族日本行', startDate:$('#st-start', b).value, endDate:$('#st-end', b).value, rate:Number($('#st-rate', b).value) || 0.21, myMapsUrl:$('#st-mymaps', b).value.trim(), members:ms};
       if (nm.startDate && nm.endDate && nm.endDate < nm.startDate){ e.textContent = '回程日不能早於出發日'; e.hidden = false; return; }
       if (await put('trip', 'meta', nm)){ closeModal(); toast('設定已更新'); } };
   });
@@ -1420,6 +1425,7 @@ const A = {
   'plan-choose': async () => { const day = S.days.find(d => d.id === S.dayId); const nd = clone(cur(day)); nd.chosen = currentPlanId(day); nd.chosenAt = Date.now(); if (await saveDay(nd)) toast('已決定採用這個方案'); },
   'plan-unchoose': async () => { const day = S.days.find(d => d.id === S.dayId); const nd = clone(cur(day)); nd.chosen = ''; nd.chosenAt = null; if (await saveDay(nd)) toast('已取消，還沒決定'); },
   'map-all': () => { S.mapAll = !S.mapAll; render(); },
+  'map-big': () => { S.mapBig = !S.mapBig; render(); setTimeout(() => { if (map){ map.invalidateSize(); mapSig = ''; mountMapRefit(); } }, 250); },
   'plan-edit': () => openPlanEdit(),
   'item-add': () => openItem(null),
   'item-edit': d => openItem(+d.i),
