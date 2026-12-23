@@ -638,7 +638,6 @@ async function mountMap(){
   mapSig = sig; mapLayer.clearLayers();
   const all = [];
   layers.slice().sort((a,b) => (b.dim?1:0) - (a.dim?1:0)).forEach(l => {
-    if (l.pts.length > 1) L.polyline(l.pts.map(x => x.c), {color:l.color, weight:l.dim ? 2 : 3.5, opacity:l.dim ? .5 : .85, dashArray:'2 8', lineCap:'round'}).addTo(mapLayer);
     l.pts.forEach(x => {
       all.push(x.c);
       const nav = `https://www.google.com/maps/dir/?api=1&destination=${x.c.join(',')}`;
